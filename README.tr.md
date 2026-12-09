@@ -57,6 +57,7 @@ UTM ile kurulumda scriptler her VM'de otomatik olarak `C:\lab\scripts` içine ge
 | 6 | IST-DC01 | `.\04-Create-Users.ps1` | 3 dk |
 | 7 | IST-DC01 | `.\05-Create-Groups.ps1` | 1 dk |
 | 8 | IST-DC01 | `.\06-Configure-GPO.ps1` | 1 dk |
+| 8b | her Windows VM | `.\09-Lab-Performance.ps1` (sadece lab: Defender/Update kapatır) | 2 dk |
 | 9 | KOC-DC01 | `.\00-Set-Network.ps1 -Name KOC-DC01` → `.\07-Promote-DC.ps1` | 15 dk |
 | 10 | IZM-RODC01 | `.\00-Set-Network.ps1 -Name IZM-RODC01` → `.\07-Promote-DC.ps1` | 15 dk |
 | 11 | IST-FS01 | `.\20-Join-Domain.ps1 -Name IST-FS01` → `.\08-FileServer.ps1` | 5 dk |

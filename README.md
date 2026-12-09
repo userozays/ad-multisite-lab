@@ -70,6 +70,7 @@ AD site links: `IST–KOC` cost 100 / 15 min, `IST–IZM` cost 200 / 30 min.
 - **Router install without a GUI.** Alpine's `virt` kernel only talks to the serial console. [`tools/serial.py`](tools/serial.py) drives that console over TCP to run an unattended `setup-alpine` with an [answer file](router/alpine-answers).
 - **Throttled 4.7 GB download.** Microsoft's CDN limits each connection to ~0.3 MB/s (≈5 h). [`tools/download-iso.sh`](tools/download-iso.sh) fetches 16 HTTP ranges in parallel: ~15 min.
 - **PowerShell 5.1 and Turkish characters.** Scripts are saved as UTF-8 *with BOM*; case-insensitive hashtables broke `ş/Ş` transliteration, so it uses ordinal `String.Replace`; `.psd1` files cannot hold `[ordered]` dictionaries.
+- **Emulated VMs crawling.** QEMU runs all x86 vCPUs on a single host thread by default on ARM hosts (`-accel tcg` without `thread=multi`). Enabling UTM's *Force Multicore* plus a lab-only tuning script ([`09-Lab-Performance.ps1`](scripts/09-Lab-Performance.ps1): remove Defender, stop Windows Update) are the fix.
 - **Router-on-a-stick.** All sites share one L2 segment with separate subnets; ICMP redirects are disabled so inter-site traffic really goes through the router (and its latency).
 
 ## Repository layout

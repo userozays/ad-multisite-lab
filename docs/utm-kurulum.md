@@ -29,6 +29,14 @@ Microsoft her bağlantıyı ~0,35 MB/s ile sınırlıyor. [`tools/download-iso.s
 
 Her Windows VM'e iki CD takılıdır: Server ISO + o VM'e özel `LAB_<ad>.iso` (otomatik kurulum dosyası + scriptler).
 
+### Windows VM'leri için hız ayarı (önemli)
+
+UTM, x86 emülasyonunda varsayılan olarak **tüm sanal çekirdekleri Mac'in tek bir çekirdeğinde** çalıştırır (`-accel tcg`, `thread=multi` yok). Bu ayar script ile değiştirilemiyor, her Windows VM için bir kez elle yap (VM kapalıyken):
+
+UTM → VM'e sağ tık → **Edit** → **QEMU** → **Force Multicore** ✔ → Save
+
+Kurulum bittikten sonra VM içinde `.\09-Lab-Performance.ps1` çalıştır (Defender'ı kaldırır, Windows Update'i kapatır; **sadece lab için**).
+
 ## 3. Router (RTR01) — 10 dk
 
 RTR01'in seri konsolu Mac'te `localhost:4555` portunda (UTM penceresine ek olarak).
