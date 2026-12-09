@@ -1,0 +1,22 @@
+# Unattended Alpine install answers for RTR01.
+# Used from the live ISO over the serial console:
+#   ERASE_DISKS=/dev/vda setup-alpine -e -f /tmp/answers
+# -e leaves the root password empty; set it afterwards with `passwd`.
+KEYMAPOPTS="tr tr"
+HOSTNAMEOPTS=rtr01
+DEVDOPTS=mdev
+INTERFACESOPTS="auto lo
+iface lo inet loopback
+
+auto eth0
+iface eth0 inet dhcp
+"
+TIMEZONEOPTS="Europe/Istanbul"
+PROXYOPTS=none
+APKREPOSOPTS="-1"
+USEROPTS=none
+SSHDOPTS=openssh
+NTPOPTS=chrony
+DISKOPTS="-m sys /dev/vda"
+LBUOPTS=none
+APKCACHEOPTS=none
