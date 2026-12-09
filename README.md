@@ -23,27 +23,7 @@ Everything is reproducible from one config file: network, sites, OU tree, ~250 a
 
 ## Topology
 
-```mermaid
-flowchart TB
-    NET((Internet))
-    RTR["RTR01 · Alpine Linux<br/>router · NAT · WAN emulation"]
-    NET --- RTR
-
-    subgraph IST["Istanbul HQ · 192.168.10.0/24"]
-        ISTDC["IST-DC01 .10<br/>Forest root DC · DNS · GC · FSMO"]
-        ISTFS["IST-FS01 .20<br/>File server"]
-    end
-    subgraph KOC["Kocaeli factory · 192.168.20.0/24"]
-        KOCDC["KOC-DC01 .10<br/>Additional DC · DNS · GC"]
-    end
-    subgraph IZM["Izmir branch · 192.168.30.0/24"]
-        IZMDC["IZM-RODC01 .10<br/>Read-only DC"]
-    end
-
-    RTR ---|"~5 ms"| IST
-    RTR ---|"~10 ms · 100 Mbit"| KOC
-    RTR ---|"~15 ms · 50 Mbit · 0.1% loss"| IZM
-```
+![Lab topology](docs/topology.svg)
 
 AD site links: `IST–KOC` cost 100 / 15 min, `IST–IZM` cost 200 / 30 min.
 

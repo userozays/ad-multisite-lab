@@ -15,6 +15,10 @@ Tüm adlar, departmanlar ve kişi sayıları [config/lab-config.psd1](config/lab
 
 ## Topoloji
 
+![Lab topolojisi](docs/topology.svg)
+
+<details><summary>Metin hali</summary>
+
 ```
                          İnternet
                             │  (UTM Shared Network / NAT)
@@ -31,6 +35,8 @@ Tüm adlar, departmanlar ve kişi sayıları [config/lab-config.psd1](config/lab
         └── site link IST-KOC (maliyet 100, 15 dk) ──┘
         └── site link IST-IZM (maliyet 200, 30 dk) ──────────────┘
 ```
+
+</details>
 
 | VM | Rol | RAM | Not |
 |---|---|---|---|
