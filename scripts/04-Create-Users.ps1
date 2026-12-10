@@ -69,7 +69,7 @@ foreach ($f in $Lab.Firms) {
                     Office = $site.Name; City = $site.City; Country = 'TR'
                     OfficePhone = "Dahili $ext"; EmployeeID = "$empId"
                     AccountPassword = $pw; Enabled = $true; ChangePasswordAtLogon = $false
-                    OtherAttributes = @{ extensionAttribute1 = $f.Short; extensionAttribute2 = $code }
+                    Division = $f.Short   # extensionAttributeN yalnızca Exchange şemasıyla gelir
                 }
                 if ($managerDN) { $params.Manager = $managerDN }
 

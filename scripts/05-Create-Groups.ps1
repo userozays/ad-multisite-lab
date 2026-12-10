@@ -17,7 +17,7 @@ function Add-Members($Group, $Members) {
 Write-Step 'Lokasyon grupları'
 foreach ($s in $Lab.Sites) {
     $g = New-LabGroup "GG_SITE_$($s.Code)_Tum" $resOU Global "$($s.Name) tüm çalışanlar"
-    Add-Members $g (Get-ADUser -Filter "extensionAttribute2 -eq '$($s.Code)' -and Enabled -eq 'True'" -SearchBase $RootDN)
+    Add-Members $g (Get-ADUser -Filter "Office -eq '$($s.Name)' -and Enabled -eq 'True'" -SearchBase $RootDN)
 }
 
 Write-Step 'Firma ve departman grupları'
