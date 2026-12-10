@@ -1,9 +1,10 @@
 ﻿<#
 .SYNOPSIS  Makineye adını, statik IP'sini ve DNS'ini verir, sonra yeniden başlatır.
-.EXAMPLE   .\00-Set-Network.ps1 -Name IST-DC01
+.EXAMPLE   .\00-Set-Network.ps1                 (ad kurulumda verildiyse)
+           .\00-Set-Network.ps1 -Name IST-DC01
            Her sunucuda/istemcide İLK çalıştırılacak script. (İstemciler için 20-Join-Domain.ps1 bunu kendisi yapar.)
 #>
-param([Parameter(Mandatory)][string]$Name, [switch]$NoRestart, [switch]$SkipRename)
+param([string]$Name = $env:COMPUTERNAME, [switch]$NoRestart, [switch]$SkipRename)
 . "$PSScriptRoot\_common.ps1"
 
 $m = Get-MachineConfig $Name
