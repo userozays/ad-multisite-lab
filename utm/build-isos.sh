@@ -21,8 +21,9 @@ for entry in $VMS; do
     sed -e "s/{{COMPUTERNAME}}/$name/" -e "s/{{IMAGEINDEX}}/$index/" utm/autounattend.template.xml > "$stage/autounattend.xml"
   fi
   label="LAB_$(echo "$name" | tr -d '-')"
-  rm -f "$OUT/$label.iso"
-  hdiutil makehybrid -quiet -iso -joliet -default-volume-name "$label" -o "$OUT/$label.iso" "$stage"
-  rm -rf "$stage"
+  # Aynı dosyanın üzerine yaz: UTM'in dosya erişim izni (bookmark) dosyaya bağlı, silinip yeniden oluşursa VM açılmaz
+  hdiutil makehybrid -quiet -iso -joliet -default-volume-name "$label" -o "$stage.iso" "$stage"
+  cat "$stage.iso" > "$OUT/$label.iso"
+  rm -rf "$stage" "$stage.iso"
   echo "  $OUT/$label.iso"
 done
