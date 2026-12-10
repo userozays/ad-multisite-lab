@@ -1,9 +1,10 @@
 ﻿<#
 .SYNOPSIS  İstemci veya üye sunucuda: IP/DNS ayarlar, adını verir, doğru OU'ya domain'e katar, yeniden başlar.
-.EXAMPLE   .\20-Join-Domain.ps1 -Name KOC-PC01
+.EXAMPLE   .\20-Join-Domain.ps1                 (ad kurulumda verildiyse)
+           .\20-Join-Domain.ps1 -Name KOC-PC01
            .\20-Join-Domain.ps1 -Name IST-FS01
 #>
-param([Parameter(Mandatory)][string]$Name)
+param([string]$Name = $env:COMPUTERNAME)
 . "$PSScriptRoot\_common.ps1"
 $m = Get-MachineConfig $Name
 
