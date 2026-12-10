@@ -10,7 +10,7 @@
 Import-Module ActiveDirectory, GroupPolicy
 
 Write-Step 'Parola politikası'
-Set-ADDefaultDomainPasswordPolicy -Identity $Lab.Domain.FQDN -MinPasswordLength 12 -ComplexityEnabled $true `
+Set-ADDefaultDomainPasswordPolicy -Identity $Lab.Domain.FQDN -MinPasswordLength $Lab.Domain.MinPasswordLength -ComplexityEnabled $true `
     -MaxPasswordAge 90.00:00:00 -MinPasswordAge 1.00:00:00 -PasswordHistoryCount 12 `
     -LockoutThreshold 5 -LockoutDuration 00:15:00 -LockoutObservationWindow 00:15:00
 

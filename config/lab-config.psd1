@@ -7,6 +7,7 @@
         Mode        = 'WinThreshold'          # Server 2016 seviyesi (2022'nin en yükseği)
         RootOU      = 'Atlas'
         Forwarders  = @('1.1.1.1', '8.8.8.8')
+        MinPasswordLength = 12                # domain parola politikası (06) ve DSRM kontrolü (07)
     }
 
     # ---- Lokasyonlar = AD Site'ları ----
