@@ -82,10 +82,12 @@ Host used: Apple M4, 24 GB RAM, UTM 5. Windows VMs: 4 GB (Desktop Experience) / 
 | Component | State |
 |---|---|
 | Router, NAT, WAN emulation | ✅ Built and verified (persists across reboot) |
-| VM provisioning + unattended Windows install | ✅ Verified on IST-DC01 |
+| VM provisioning + unattended Windows install | ✅ Verified on IST-DC01 and KOC-DC01 (Server Core) |
 | Lab network (static IPs, routing, internet) | ✅ Verified from IST-DC01 |
 | Forest, sites, OUs, users, groups, GPOs (01–06) | ✅ Built on IST-DC01 |
-| Additional DC, RODC, file server (07–08) | 🔄 Next |
+| Additional DC in Kocaeli (KOC-DC01) | ✅ Promoted; replication 0 failures both ways, site KOC verified |
+| Read-only DC in Izmir (IZM-RODC01) | 🔄 Next |
+| File server (IST-FS01, 08) | ⏳ Planned |
 | Windows 11 clients | ⏳ Planned |
 
 ## Real-world approach
