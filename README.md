@@ -84,8 +84,8 @@ Host used: Apple M4, 24 GB RAM, UTM 5. Windows VMs: 4 GB (Desktop Experience) / 
 | Router, NAT, WAN emulation | ✅ Built and verified (persists across reboot) |
 | VM provisioning + unattended Windows install | ✅ Verified on IST-DC01 |
 | Lab network (static IPs, routing, internet) | ✅ Verified from IST-DC01 |
-| Forest, sites, OUs, users, groups, GPOs (01–06) | 🔄 In progress |
-| Additional DC, RODC, file server (07–08) | ⏳ Next |
+| Forest, sites, OUs, users, groups, GPOs (01–06) | ✅ Built on IST-DC01 |
+| Additional DC, RODC, file server (07–08) | 🔄 Next |
 | Windows 11 clients | ⏳ Planned |
 
 ## Real-world approach
